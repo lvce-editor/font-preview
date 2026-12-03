@@ -108,6 +108,8 @@ export const createInstance = (context?: ViewContext): FontPreviewViewInstance =
         case 'pointerup':
           handlePointerUp(x, y)
           break
+        case undefined:
+          break
         case 'wheel':
           handleWheel(x, y)
           break
