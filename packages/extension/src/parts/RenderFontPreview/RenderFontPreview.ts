@@ -2,36 +2,14 @@ import { mergeClassNames, text, VirtualDomElements, type VirtualDomNode } from '
 import type { FontPreviewState } from '../FontPreviewState/FontPreviewState.ts'
 import { stringify } from '../DomMatrix/DomMatrix.ts'
 
-interface TreeNode {
-  readonly children: readonly TreeNode[]
-  readonly node: VirtualDomNode
-}
+const sample = (className: string, value: string): readonly VirtualDomNode[] => [
+  { childCount: 1, className: mergeClassNames('FontPreviewSample', className), type: VirtualDomElements.P },
+  text(value),
+]
 
-const node = (type: number, properties: Readonly<Record<string, unknown>>, children: readonly TreeNode[] = []): TreeNode => {
-  return {
-    children,
-    node: {
-      ...properties,
-      childCount: children.length,
-      type,
-    },
-  }
-}
-
-const textNode = (value: string): TreeNode => {
-  return {
-    children: [],
-    node: text(value),
-  }
-}
-
-const flatten = (tree: TreeNode): readonly VirtualDomNode[] => {
-  return [tree.node, ...tree.children.flatMap(flatten)]
-}
-
-const sample = (className: string, value: string): TreeNode => {
-  return node(VirtualDomElements.P, { className: mergeClassNames('FontPreviewSample', className) }, [textNode(value)])
-}
+const handleFontPreviewPointerDown = 'handleFontPreviewPointerDown'
+const handleFontPreviewWheel = 'handleFontPreviewWheel'
+const fontFaceNode: VirtualDomNode = { childCount: 1, type: VirtualDomElements.Style }
 
 const getFontFaceCss = (url: string): string => {
   return `@font-face { font-family: "Lvce Font Preview"; src: url(${JSON.stringify(url)}); }`
@@ -40,30 +18,30 @@ const getFontFaceCss = (url: string): string => {
 export const render = (state: Readonly<FontPreviewState>): readonly VirtualDomNode[] => {
   const { domMatrix, pointerDown, url } = state
   const className = pointerDown ? 'FontPreview FontPreviewDragging' : 'FontPreview'
-  const fontFaceText = textNode(getFontFaceCss(url))
-  const fontFace = node(VirtualDomElements.Style, {}, [fontFaceText])
   const samples = [
     sample('FontPreviewSampleLarge', 'The quick brown fox jumps over the lazy dog.'),
     sample('FontPreviewSampleMedium', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'),
     sample('FontPreviewSampleMedium', 'abcdefghijklmnopqrstuvwxyz'),
     sample('FontPreviewSampleSmall', '0123456789 !@#$%^&*()[]{}'),
   ]
-  const content = node(
-    VirtualDomElements.Div,
+  return [
     {
-      className: 'FontPreviewContent',
-      style: `transform: ${stringify(domMatrix)}`,
-    },
-    samples,
-  )
-  const root = node(
-    VirtualDomElements.Div,
-    {
+      childCount: 2,
       className,
-      onPointerDown: 'handleFontPreviewPointerDown',
-      onWheel: 'handleFontPreviewWheel',
+      onPointerDown: handleFontPreviewPointerDown,
+      onWheel: handleFontPreviewWheel,
+      type: VirtualDomElements.Div,
     },
-    [fontFace, content],
-  )
-  return flatten(root)
+    fontFaceNode,
+    text(getFontFaceCss(url)),
+    {
+      childCount: samples.length,
+      className: 'FontPreviewContent',
+      // The transform changes continuously as the user zooms or drags the font sample.
+      // eslint-disable-next-line virtual-dom/no-inline-style
+      style: `transform: ${stringify(domMatrix)}`,
+      type: VirtualDomElements.Div,
+    },
+    ...samples.flat(),
+  ]
 }
