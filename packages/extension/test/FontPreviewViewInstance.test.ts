@@ -41,17 +41,13 @@ test('handles pointer and wheel events without a separate worker', () => {
   expect(instance.render()[0].className).toBe('FontPreview FontPreviewDragging')
 
   instance.handleEvent?.(event('pointermove', 15, 30))
-  expect(instance.render().find((node) => node.className === 'FontPreviewContent')?.style).toBe(
-    'transform: matrix(1, 0, 0, 1, 10, 16)',
-  )
+  expect(instance.render().find((node) => node.className === 'FontPreviewContent')?.style).toBe('transform: matrix(1, 0, 0, 1, 10, 16)')
 
   instance.handleEvent?.(event('pointerup', 15, 30))
   expect(instance.render()[0].className).toBe('FontPreview')
 
   instance.handleEvent?.(event('wheel', -20, 0))
-  expect(instance.render().find((node) => node.className === 'FontPreviewContent')?.style).toBe(
-    'transform: matrix(1.1, 0, 0, 1.1, 11, 17.6)',
-  )
+  expect(instance.render().find((node) => node.className === 'FontPreviewContent')?.style).toBe('transform: matrix(1.1, 0, 0, 1.1, 11, 17.6)')
 })
 
 test('handles pointer and wheel events through dedicated view handlers', () => {
@@ -61,15 +57,11 @@ test('handles pointer and wheel events through dedicated view handlers', () => {
   expect(instance.render()[0].className).toBe('FontPreview FontPreviewDragging')
 
   instance.handleFontPreviewPointerMove(15, 30)
-  expect(instance.render().find((node) => node.className === 'FontPreviewContent')?.style).toBe(
-    'transform: matrix(1, 0, 0, 1, 10, 16)',
-  )
+  expect(instance.render().find((node) => node.className === 'FontPreviewContent')?.style).toBe('transform: matrix(1, 0, 0, 1, 10, 16)')
 
   instance.handleFontPreviewPointerUp(15, 30)
   expect(instance.render()[0].className).toBe('FontPreview')
 
   instance.handleFontPreviewWheel(-20, 0)
-  expect(instance.render().find((node) => node.className === 'FontPreviewContent')?.style).toBe(
-    'transform: matrix(1.1, 0, 0, 1.1, 11, 17.6)',
-  )
+  expect(instance.render().find((node) => node.className === 'FontPreviewContent')?.style).toBe('transform: matrix(1.1, 0, 0, 1.1, 11, 17.6)')
 })
