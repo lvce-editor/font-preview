@@ -18,12 +18,12 @@
     "type-check": "tsc -b"
   },
   "prettier": {
+    "printWidth": 150,
     "semi": false,
-    "singleQuote": true,
-    "printWidth": 130
+    "singleQuote": true
   },
   "devDependencies": {
-    "@lvce-editor/eslint-config": "^19.1.0",
+    "@lvce-editor/eslint-config": "^19.4.0",
     "@types/node": "^22.8.1",
     "eslint": "^10.12.0",
     "jest": "^30.4.2",
