@@ -2,7 +2,7 @@ import { expect, test } from '@jest/globals'
 import * as DomMatrix from '../src/parts/DomMatrix/DomMatrix.ts'
 
 test('moves a matrix', () => {
-  expect(DomMatrix.move(DomMatrix.create(), 10, 20)).toEqual({
+  expect(DomMatrix.move(DomMatrix.create(), 10, 20)).toStrictEqual({
     a: 1,
     b: 0,
     c: 0,
@@ -26,6 +26,6 @@ test('parses and stringifies a matrix', () => {
 })
 
 test('uses the identity matrix for invalid saved state', () => {
-  expect(DomMatrix.parse('matrix(NaN, 0, 0, 1, 0, 0)')).toEqual(DomMatrix.create())
-  expect(DomMatrix.parse(undefined)).toEqual(DomMatrix.create())
+  expect(DomMatrix.parse('matrix(NaN, 0, 0, 1, 0, 0)')).toStrictEqual(DomMatrix.create())
+  expect(DomMatrix.parse(undefined)).toStrictEqual(DomMatrix.create())
 })

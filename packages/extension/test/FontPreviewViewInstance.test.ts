@@ -28,7 +28,7 @@ test('restores state and renders the remote font url', () => {
 
   expect(dom.some((node) => node.text?.includes('/remote//workspace/font.woff2'))).toBe(true)
   expect(dom.find((node) => node.className === 'FontPreviewContent')?.style).toBe('transform: matrix(1, 0, 0, 1, 5, 6)')
-  expect(instance.saveState?.()).toEqual({
+  expect(instance.saveState?.()).toStrictEqual({
     domMatrix: 'matrix(1, 0, 0, 1, 5, 6)',
     uri: '/workspace/font.woff2',
   })
